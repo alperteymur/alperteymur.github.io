@@ -1,9 +1,6 @@
 # alperteymur.github.io
 
-User GitHub Pages root. Required so AdMob can crawl:
+User GitHub Pages root for AdMob `app-ads.txt`.
 
-`https://alperteymur.github.io/app-ads.txt`
-
-Privacy/support stays at the project site:
-
-`https://alperteymur.github.io/jump-hold-site/`
+- Live crawl target: https://alperteymur.github.io/app-ads.txt
+- App Marketing / Support site: https://alperteymur.github.io/jump-hold-site/

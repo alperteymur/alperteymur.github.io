@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zig — Hizmet Şartları</title>
+  <meta name="description" content="Zig oyun hizmet şartları." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg0: #0a0e14;
+      --bg1: #141b24;
+      --ink: #eef3f8;
+      --soft: #9aabbc;
+      --muted: #6b7a8a;
+      --accent: #6ec0f0;
+      --line: rgba(255,255,255,0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Sora", system-ui, sans-serif;
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.55;
+      background:
+        radial-gradient(1000px 480px at 10% -10%, rgba(110,192,240,0.16), transparent 55%),
+        radial-gradient(800px 420px at 100% 0%, rgba(80,120,180,0.12), transparent 50%),
+        linear-gradient(180deg, var(--bg1), var(--bg0));
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 40rem; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; margin-bottom: 2.5rem; padding-top: 0.5rem;
+    }
+    .brand {
+      font-weight: 800; font-size: 1.15rem; letter-spacing: -0.03em;
+      color: var(--ink); text-decoration: none;
+    }
+    .brand:hover { text-decoration: none; opacity: 0.9; }
+    .nav-links { display: flex; gap: 1rem; font-size: 0.9rem; font-weight: 600; }
+    .nav-links a { color: var(--soft); text-decoration: none; }
+    .nav-links a:hover { color: var(--ink); }
+    .eyebrow {
+      display: inline-block; font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent);
+      margin-bottom: 0.65rem;
+    }
+    h1 {
+      font-size: clamp(1.75rem, 5vw, 2.25rem); font-weight: 800;
+      letter-spacing: -0.04em; line-height: 1.15; margin-bottom: 0.5rem;
+    }
+    .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+    h2 {
+      font-size: 1.02rem; font-weight: 700; margin: 1.75rem 0 0.55rem; color: var(--ink);
+    }
+    p, li { color: var(--soft); font-size: 0.98rem; }
+    p { margin-bottom: 0.75rem; }
+    ul { padding-left: 1.2rem; margin-bottom: 0.75rem; }
+    li { margin-bottom: 0.35rem; }
+    footer {
+      margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line);
+      color: var(--muted); font-size: 0.85rem;
+      display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; justify-content: space-between;
+    }
+    footer a { color: var(--soft); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="index.html">Zig</a>
+      <div class="nav-links">
+        <a href="support.html">Destek</a>
+        <a href="privacy.html">Gizlilik</a>
+      </div>
+    </nav>
+
+    <div class="eyebrow">Yasal</div>
+    <h1>Hizmet Şartları — Zig</h1>
+    <p class="meta">Son güncelleme: 24 Kasım 2026</p>
+
+    <p>Zig (“Oyun”), cihazınızda çalışan ücretsiz bir eğlence uygulamasıdır. Bu sayfayı kullanarak veya Zig’i indirerek / oynayarak aşağıdaki şartları kabul etmiş sayılırsınız.</p>
+
+    <h2>1. Lisans</h2>
+    <p>Size Zig’i kişisel, ticari olmayan kullanım için sınırlı, geri alınabilir, devredilemez bir lisans verilir. Oyunu tersine mühendislik, kopyalama, yeniden satma veya zararlı şekilde değiştirme hakkınız yoktur.</p>
+
+    <h2>2. Hesap ve sıralama</h2>
+    <p>Temel oyun hesabı gerektirmez. Sıralama özelliği açıldığında Apple Game Center veya Google Play Games platform hesapları kullanılabilir; bu hesaplar ilgili platformun şartlarına tabidir. Skorların dürüstçe elde edilmesi beklenir; hile veya otomasyon yasaktır.</p>
+
+    <h2>3. Satın alma ve reklam</h2>
+    <p>Bu sürümde uygulama içi satın alma ve reklam yoktur. İleride eklenecek özellikler mağaza listesinde ve güncelleme notlarında bildirilir.</p>
+
+    <h2>4. Sorumluluk</h2>
+    <p>Zig “olduğu gibi” sunulur. Cihaz uyumluluğu, kesintisiz çalışma veya skorların kaybolmaması garanti edilmez. Yasaların izin verdiği ölçüde, dolaylı veya sonuçsal zararlardan sorumlu değiliz.</p>
+
+    <h2>5. Gizlilik</h2>
+    <p>Veri kullanımı <a href="privacy.html">Gizlilik Politikası</a>’nda açıklanır.</p>
+
+    <h2>6. Değişiklikler</h2>
+    <p>Bu şartları güncelleyebiliriz. Güncel metin bu URL’de yayınlanır; önemli değişiklikler mağaza notlarında veya uygulama içinde duyurulabilir.</p>
+
+    <h2>7. İletişim</h2>
+    <p>Sorular için App Store / Google Play’deki Zig sayfasındaki <strong>Geliştirici ile iletişim</strong> alanını kullanın. Destek: <a href="support.html">support.html</a>.</p>
+
+    <footer>
+      <span>© 2026 Zig</span>
+      <span>
+        <a href="index.html">Ana sayfa</a> ·
+        <a href="privacy.html">Gizlilik</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>

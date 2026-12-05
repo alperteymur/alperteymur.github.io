@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zig — Destek</title>
+  <meta name="description" content="Zig oyun desteği: nasıl oynanır, skorlar, ses ve iletişim." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg0: #0a0e14;
+      --bg1: #141b24;
+      --ink: #eef3f8;
+      --soft: #9aabbc;
+      --muted: #6b7a8a;
+      --accent: #6ec0f0;
+      --line: rgba(255,255,255,0.08);
+      --card: rgba(255,255,255,0.04);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Sora", system-ui, sans-serif;
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.55;
+      background:
+        radial-gradient(1000px 480px at 10% -10%, rgba(110,192,240,0.16), transparent 55%),
+        radial-gradient(800px 420px at 100% 0%, rgba(80,120,180,0.12), transparent 50%),
+        linear-gradient(180deg, var(--bg1), var(--bg0));
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 40rem; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; margin-bottom: 2.5rem; padding-top: 0.5rem;
+    }
+    .brand {
+      font-weight: 800; font-size: 1.15rem; letter-spacing: -0.03em;
+      color: var(--ink); text-decoration: none;
+    }
+    .brand:hover { text-decoration: none; opacity: 0.9; }
+    .nav-links { display: flex; gap: 1rem; font-size: 0.9rem; font-weight: 600; }
+    .nav-links a { color: var(--soft); text-decoration: none; }
+    .nav-links a:hover { color: var(--ink); }
+    .hero { margin-bottom: 2rem; }
+    .eyebrow {
+      display: inline-block; font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent);
+      margin-bottom: 0.65rem;
+    }
+    h1 {
+      font-size: clamp(2rem, 6vw, 2.75rem); font-weight: 800;
+      letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 0.75rem;
+    }
+    .lead { color: var(--soft); font-size: 1.02rem; max-width: 34rem; }
+    h2 {
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--muted); margin: 2rem 0 0.85rem;
+    }
+    .faq { display: grid; gap: 0.75rem; }
+    details {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 0.95rem 1.05rem;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    details[open] { border-color: rgba(110,192,240,0.28); background: rgba(110,192,240,0.06); }
+    summary {
+      cursor: pointer; list-style: none; font-weight: 700; font-size: 0.98rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+"; color: var(--accent); font-weight: 800; font-size: 1.2rem;
+      line-height: 1; flex-shrink: 0;
+    }
+    details[open] summary::after { content: "–"; }
+    details p { color: var(--soft); margin-top: 0.7rem; font-size: 0.95rem; }
+    .contact {
+      margin-top: 0.5rem;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1.25rem 1.2rem;
+      background:
+        linear-gradient(135deg, rgba(110,192,240,0.1), transparent 55%),
+        var(--card);
+    }
+    .contact h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.45rem; }
+    .contact p { color: var(--soft); font-size: 0.95rem; }
+    .contact .hint { margin-top: 0.85rem; color: var(--muted); font-size: 0.85rem; }
+    footer {
+      margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line);
+      color: var(--muted); font-size: 0.85rem;
+      display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; justify-content: space-between;
+    }
+    footer a { color: var(--soft); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="index.html">Zig</a>
+      <div class="nav-links">
+        <a href="index.html">Ana sayfa</a>
+        <a href="privacy.html">Gizlilik</a>
+        <a href="terms.html">Şartlar</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="eyebrow">Destek</div>
+      <h1>Nasıl yardımcı olalım?</h1>
+      <p class="lead">Oynanış, skorlar ve mağaza soruları için kısa yanıtlar. Takıldığın bir şey varsa aşağıdaki SSS’ye bak.</p>
+    </header>
+
+    <h2>Sık sorulanlar</h2>
+    <div class="faq">
+      <details open>
+        <summary>Nasıl oynanır?</summary>
+        <p>Ekrana dokun — top 90° döner. Zikzak yolda kal; kenardan düşme. Kristalleri toplayarak puan ve combo kazan.</p>
+      </details>
+      <details>
+        <summary>Skorlar ve sıralama nerede?</summary>
+        <p>Tema rekorları cihazında saklanır. Genel / arkadaş sıralaması için Game Center (iOS) veya Play Games (Android) kullanılır. Menüdeki Sıralama ekranından açabilirsin.</p>
+      </details>
+      <details>
+        <summary>Sesi nasıl kapatırım?</summary>
+        <p>Oyun ekranının sol üstündeki hoparlör ikonuna dokun. Ayar cihazında hatırlanır.</p>
+      </details>
+      <details>
+        <summary>Temalar ve görünümler</summary>
+        <p>Klasik, Volkan, Zirve, Patika temalarını menüden seç. Görünümler (top / iz) global skor eşiğiyle açılır; oyun dengesini değiştirmez.</p>
+      </details>
+      <details>
+        <summary>Oyun çöküyor veya kaydetmiyor</summary>
+        <p>Uygulamayı tamamen kapatıp aç. Cihazda depolama / oyun izninin açık olduğundan emin ol. Sorun sürerse mağaza sayfasındaki geliştirici iletişiminden yaz.</p>
+      </details>
+    </div>
+
+    <h2>İletişim</h2>
+    <div class="contact">
+      <h3>Bize ulaş</h3>
+      <p>Hata bildirimi, öneri veya mağaza soruları için App Store / Google Play’deki Zig sayfasındaki <strong>Geliştirici ile iletişim</strong> alanını kullan.</p>
+      <p class="hint">Yanıt süresi genellikle birkaç iş günü içindedir.</p>
+    </div>
+
+    <footer>
+      <span>© 2026 Zig</span>
+      <span>
+        <a href="index.html">Ana sayfa</a> ·
+        <a href="privacy.html">Gizlilik</a> ·
+        <a href="terms.html">Hizmet şartları</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>

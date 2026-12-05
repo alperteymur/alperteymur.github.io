@@ -3,4 +3,5 @@
 User GitHub Pages root for AdMob `app-ads.txt`.
 
 - Live crawl target: https://alperteymur.github.io/app-ads.txt
-- App Marketing / Support site: https://alperteymur.github.io/jump-hold-site/
+- Jump: Hold to Jump — Marketing / Support site: https://alperteymur.github.io/jump-hold-site/
+- Zig — Marketing / Support / Privacy: https://alperteymur.github.io/zig/

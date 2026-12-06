@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#7ed9a8" />
+    <meta name="description" content="STACK UP — sade, sonsuz bir kule dizme oyunu." />
+    <title>STACK UP</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%23ff8d7a' width='32' height='10' y='20' rx='3'/%3E%3Crect fill='%23ffc2ae' x='4' y='10' width='24' height='10' rx='3'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-lU7ONKVi.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BPwTX7zF.css">
+  </head>
+  <body>
+    <div id="frame">
+      <div id="stage">
+        <div id="world">
+          <canvas id="c"></canvas>
+        </div>
+        <div id="glow"></div>
+        <div id="ui">
+          <section id="screen-menu" class="screen menu">
+            <header class="home-top">
+              <button id="btn-settings" class="icon-quiet" type="button" data-i18n-aria="settings" aria-label="Ayarlar">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M10.2 3.5h3.6l.5 2.2c.5.2 1 .4 1.4.8l2.1-.9 1.8 3.1-1.6 1.5c.1.5.1 1 .1 1.6s0 1.1-.1 1.6l1.6 1.5-1.8 3.1-2.1-.9c-.4.3-.9.6-1.4.8l-.5 2.2h-3.6l-.5-2.2c-.5-.2-1-.5-1.4-.8l-2.1.9-1.8-3.1 1.6-1.5a7 7 0 0 1 0-3.2L4.3 8.7l1.8-3.1 2.1.9c.4-.3.9-.6 1.4-.8z"/>
+                  <circle cx="12" cy="12.1" r="2.3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                </svg>
+              </button>
+              <p id="pill-best" class="stat-pill">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M8 4.5h8v4.5a4 4 0 0 1-8 0zM8 6.5H5.2a3 3 0 0 0 2.9 4M16 6.5h2.8a3 3 0 0 1-2.9 4M12 13v3M9 19.5h6M10 16h4v3.5h-4z"/></svg>
+                <b id="stat-best">0</b>
+              </p>
+              <p id="pill-stars" class="stat-pill">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.6l2.2 4.8 5.2.5-3.9 3.4 1.2 5.1L12 15l-4.7 2.4 1.2-5.1L4.6 8.9l5.2-.5z"/></svg>
+                <b id="stat-stars">0</b>
+              </p>
+              <p class="stat-pill">
+                <i class="gem" aria-hidden="true"></i>
+                <b id="stat-coins">0</b>
+                <button id="btn-coins-plus" class="stat-plus" type="button" data-i18n-aria="shop" aria-label="Mağaza">+</button>
+              </p>
+            </header>
+            <div class="home-title">
+              <h1 class="logo"><span>STACK</span><span>UP</span></h1>
+              <button id="btn-play" class="start-hint" type="button" data-i18n="play">Dokun ve başla</button>
+            </div>
+            <div class="home-sides">
+              <div class="side-col">
+              <button id="btn-daily" class="side-btn" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3.5" y="9" width="17" height="11.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M2.8 9h18.4v-3H2.8zM12 6v14.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                  <path d="M12 6c-1.6-3.2-5.4-3.4-5.4-1.3C6.6 6.3 9.4 6 12 6zm0 0c1.6-3.2 5.4-3.4 5.4-1.3 0 1.6-2.8 1.3-5.4 1.3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+                </svg>
+                <span data-i18n="daily">Günlük</span>
+                <small id="daily-chip" class="side-sub"></small>
+              </button>
+              </div>
+              <button id="btn-city" class="side-btn" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M3.5 20V10.5L8.5 7v13M8.5 20V8l7 3.2V20M15.5 20V9.2L21 11.5V20"/>
+                  <path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" d="M5.4 13h1.4M5.4 16h1.4M11.2 13.5h1.6M11.2 16.5h1.6M17.4 13.5h1.5M17.4 16.5h1.5"/>
+                </svg>
+                <span data-i18n="city">Şehir</span>
+              </button>
+            </div>
+            <nav class="home-foot home-tabs" data-i18n-aria="navMenu" aria-label="Ana menü">
+              <button id="btn-shop" class="tab" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M4 10.5h16V20H4zM3.2 10.5l2-5.5h13.6l2 5.5M9 20v-5h6v5"/></svg>
+                <span data-i18n="shop">Mağaza</span>
+              </button>
+              <button id="btn-looks" class="tab" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M12 4.2l7.5 3.6L12 11.4 4.5 7.8 12 4.2zM4.5 12l7.5 3.6L19.5 12M4.5 16.2L12 19.8l7.5-3.6"/></svg>
+                <span data-i18n="looks">Görünüm</span>
+              </button>
+              <button id="btn-tab-home" class="tab is-on" type="button">
+                <svg class="tab-home" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M4.5 11.2L12 5l7.5 6.2V20h-15z"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="M10 20v-5.5h4V20"/></svg>
+                <span class="tab-home" data-i18n="home">Ana sayfa</span>
+                <svg class="tab-x" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.6 8.6l6.8 6.8M15.4 8.6l-6.8 6.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </button>
+              <button id="btn-missions" class="tab" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="3.8" width="13" height="16.4" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M8.2 9.2l1.3 1.3 2.4-2.6M8.2 14.6l1.3 1.3 2.4-2.6M14 9.4h2.4M14 15h2.4"/></svg>
+                <span data-i18n="missions">Görevler</span>
+              </button>
+              <button id="btn-ranks" class="tab" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M5 19V11M10 19V6M15 19v-6M20 19V9"/></svg>
+                <span data-i18n="ranks">Sıralama</span>
+              </button>
+            </nav>
+            <div id="banner" class="ad-gap" aria-hidden="true"></div>
+          </section>
+
+          <section id="hud" class="screen hud">
+            <div class="score-wrap">
+              <p id="score" aria-live="polite">0</p>
+              <p id="combo" hidden>×1</p>
+              <p id="new-best" data-i18n="newBest" hidden>Yeni rekor</p>
+            </div>
+            <button id="btn-pause" class="icon-btn" type="button" data-i18n-aria="pause" aria-label="Duraklat">
+              <span></span><span></span>
+            </button>
+            <p class="gem-pill"><i class="gem"></i><b id="hud-coins">0</b></p>
+            <p id="hint" data-i18n="hint" hidden>Dokun, bırak</p>
+            <p id="flash" data-i18n="perfect" aria-hidden="true">Mükemmel</p>
+          </section>
+
+          <section id="screen-pause" class="screen overlay">
+            <div class="sheet">
+              <p class="eyebrow" data-i18n="paused">Duraklatıldı</p>
+              <button id="btn-resume" class="play" type="button" data-i18n="resume">Devam</button>
+              <button id="btn-restart" class="ghost" type="button" data-i18n="playAgain">Yeniden başla</button>
+              <button id="btn-home-pause" class="texty" type="button" data-i18n="mainMenu">Ana menü</button>
+            </div>
+          </section>
+
+          <section id="screen-over" class="screen overlay end">
+            <div class="over-head">
+              <p id="over-badge" class="over-badge" data-i18n="newBest" hidden>Yeni rekor</p>
+              <p id="over-score" class="big">0</p>
+              <p id="over-sub" class="over-sub"></p>
+            </div>
+            <div class="over-card">
+              <ul class="over-stats">
+                <li><b id="over-perfect">0</b><span data-i18n="overPerfect">Mükemmel</span></li>
+                <li><b id="over-combo">0</b><span data-i18n="overCombo">En uzun seri</span></li>
+                <li class="is-coins"><b><i class="coin" aria-hidden="true"></i><span id="over-coins">+0</span></b><span data-i18n="overCoins">Jeton</span></li>
+              </ul>
+              <p id="over-rank" class="over-rank" hidden></p>
+              <button id="btn-over-home" class="play over-play" type="button" data-i18n="playAgain">Yeniden başla</button>
+              <div class="over-row">
+                <button id="btn-continue" class="over-alt" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 10.5l5-3v9l-5-3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                  <span data-i18n="continue">Devam et</span>
+                  <small id="continue-left" class="continue-left"></small>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section id="screen-shop" class="screen panel-screen" role="dialog" aria-modal="true">
+            <div class="panel-stack">
+            <div class="panel-card scroll">
+            <header class="panel-head">
+              <span></span>
+              <h2 id="shop-title">Mağaza</h2>
+              <p class="coin-pill"><i class="coin"></i><b id="shop-coins">0</b></p>
+            </header>
+            <div id="shop-list" class="list"></div>
+          </div>
+              <button id="btn-shop-back" class="settings-close" type="button" data-i18n-aria="close" aria-label="Kapat">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+          </section>
+
+          <div id="shop-confirm" class="overlay confirm" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-copy">
+            <div class="sheet">
+              <p id="confirm-copy" class="confirm-copy"></p>
+              <button id="btn-confirm-yes" class="play" type="button" data-i18n="buy">Al</button>
+              <button id="btn-confirm-no" class="ghost" type="button" data-i18n="cancel">Vazgeç</button>
+            </div>
+          </div>
+
+          <section id="screen-settings" class="screen settings-layer">
+            <div class="settings-stack">
+            <div class="settings-panel">
+              <h2 data-i18n="settings">Ayarlar</h2>
+
+              <section class="set-group" aria-labelledby="set-sound-title">
+                <h3 id="set-sound-title" class="set-label" data-i18n="setSoundGroup">Ses ve titreşim</h3>
+                <div class="set-card">
+                  <div class="sound-row">
+                    <button id="btn-sound" class="set-icon" type="button" data-i18n-aria="sound" aria-label="Ses">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5h3.2L12 6.2v11.6l-3.8-3.3H5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M15.2 9.2a3.4 3.4 0 0 1 0 5.6M17.4 7a6 6 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                    </button>
+                    <label class="sound-slider">
+                      <input id="sound-level" type="range" min="0" max="10" step="1" value="8" data-i18n-aria="volume" aria-label="Ses düzeyi">
+                      <span id="sound-value">8</span>
+                    </label>
+                  </div>
+                  <button id="tog-vib" class="set-line" type="button" aria-pressed="true">
+                    <svg class="set-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3.5" width="8" height="17" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 6.2h4M5.2 9.2l-1.4 1.3M5.2 14.8l-1.4-1.3M18.8 9.2l1.4 1.3M18.8 14.8l1.4-1.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                    <span data-i18n="vibration">Titreşim</span>
+                    <i class="set-switch" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </section>
+
+              <section class="set-group" aria-labelledby="set-game-title">
+                <h3 id="set-game-title" class="set-label" data-i18n="setGameGroup">Oyun</h3>
+                <div class="set-card">
+                  <button id="btn-lang" class="set-line" type="button" aria-expanded="false" aria-controls="lang-list">
+                    <svg class="set-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.8 12h16.4M12 3.8c2.3 2.3 3.4 5 3.4 8.2s-1.1 5.9-3.4 8.2M12 3.8C9.7 6.1 8.6 8.8 8.6 12s1.1 5.9 3.4 8.2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                    <span data-i18n="language">Dil</span>
+                    <em id="set-lang-value">Türkçe</em>
+                    <svg class="set-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <button id="btn-help" class="set-line" type="button" aria-expanded="false" aria-controls="help-panel">
+                    <svg class="set-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.4 9.3a2.6 2.6 0 0 1 5 1c0 1.7-2.4 2-2.4 3.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="16.6" r="0.8" fill="currentColor"/></svg>
+                    <span data-i18n="howTo">Nasıl oynanır</span>
+                    <svg class="set-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <button id="btn-city-mode" class="set-line" type="button">
+                    <svg class="set-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M3.5 19.5V10L8.5 6.8v12.7M8.5 19.5V8.2l6.6 3V19.5M15.1 19.5V9.4L21 11.6v7.9"/><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" d="M5.4 13h1.3M5.4 16h1.3M11 13.2h1.4M11 16.2h1.4M17.2 13.6h1.3M17.2 16.4h1.3"/></svg>
+                    <span data-i18n="cityMode">Şehir modu</span>
+                    <svg class="set-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </div>
+              </section>
+
+              <section class="set-group" aria-labelledby="set-support-title">
+                <h3 id="set-support-title" class="set-label" data-i18n="setSupportGroup">Destek</h3>
+                <div class="set-card">
+                  <div class="set-rate">
+                    <span data-i18n="rate">Bizi değerlendir</span>
+                    <div id="rate-stars" class="rate-stars" role="radiogroup" data-i18n-aria="rate" aria-label="Bizi değerlendir"></div>
+                  </div>
+                  <button id="btn-restore" class="set-line" type="button">
+                    <svg class="set-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 12a6.8 6.8 0 1 0 2-4.8M5 4.6v3.6h3.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span data-i18n="restore">Satın almaları geri yükle</span>
+                    <svg class="set-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <a id="link-privacy" class="set-line" href="https://alperteymur.github.io/stackup/privacy.html" target="_blank" rel="noopener">
+                    <svg class="set-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l6.6 2.6v5.2c0 4.2-2.8 7.6-6.6 9-3.8-1.4-6.6-4.8-6.6-9V6.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.4 12.2l1.9 1.9 3.5-3.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span data-i18n="privacy">Gizlilik politikası</span>
+                    <svg class="set-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 5.5h5v5M18.5 5.5l-7 7M16.5 13.5v4.2a.8.8 0 0 1-.8.8H6.3a.8.8 0 0 1-.8-.8V8.3a.8.8 0 0 1 .8-.8h4.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </a>
+                  <a id="link-support" class="set-line" href="https://alperteymur.github.io/stackup/support.html" target="_blank" rel="noopener">
+                    <svg class="set-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.8" y="6" width="16.4" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4.6 7.2l7.4 5.6 7.4-5.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                    <span data-i18n="support">Destek ve iletişim</span>
+                    <svg class="set-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 5.5h5v5M18.5 5.5l-7 7M16.5 13.5v4.2a.8.8 0 0 1-.8.8H6.3a.8.8 0 0 1-.8-.8V8.3a.8.8 0 0 1 .8-.8h4.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </a>
+                </div>
+              </section>
+            </div>
+            <div id="lang-list" class="lang-list" hidden role="dialog" aria-modal="true" aria-labelledby="lang-title">
+              <p id="lang-title" data-i18n="language">Dil</p>
+              <button type="button" data-lang="tr" aria-pressed="true">Türkçe</button>
+              <button type="button" data-lang="en" aria-pressed="false">English</button>
+            </div>
+            <div id="help-panel" class="help-panel" hidden role="dialog" aria-modal="true" aria-labelledby="help-title">
+              <h2 id="help-title" data-i18n="howTo">Nasıl oynanır</h2>
+              <ol class="how-steps">
+                <li class="how-step">
+                  <svg viewBox="0 0 148 72" aria-hidden="true">
+                    <polygon points="18,40 40,29 62,40 40,51" fill="#f4f1d4"/>
+                    <polygon points="18,40 40,51 40,67 18,56" fill="#7eae62"/>
+                    <polygon points="62,40 40,51 40,67 62,56" fill="#d2f06a"/>
+                    <polygon points="46,18 68,7 90,18 68,29" fill="#f7f4e4"/>
+                    <polygon points="46,18 68,29 68,45 46,34" fill="#8fbf6a"/>
+                    <polygon points="90,18 68,29 68,45 90,34" fill="#e4f7a4"/>
+                    <path d="M78 46v10" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 3"/>
+                    <path d="M74 52l4 5 4-5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="112" cy="20" r="10" fill="none" stroke="#fff" stroke-width="1.6"/>
+                    <circle cx="112" cy="20" r="3" fill="#fff"/>
+                  </svg>
+                  <p data-i18n="howDrop">Dokun, blok düşer</p>
+                </li>
+                <li class="how-step">
+                  <svg viewBox="0 0 148 72" aria-hidden="true">
+                    <polygon points="34,42 56,31 78,42 56,53" fill="#f4f1d4"/>
+                    <polygon points="34,42 56,53 56,69 34,58" fill="#7eae62"/>
+                    <polygon points="78,42 56,53 56,69 78,58" fill="#d2f06a"/>
+                    <polygon points="16,20 34,11 52,20 34,29" fill="#f7f4e4"/>
+                    <polygon points="16,20 34,29 34,45 16,36" fill="#8fbf6a"/>
+                    <polygon points="52,20 34,29 34,45 52,36" fill="#e4f7a4"/>
+                    <path d="M54 16l8 6" fill="none" stroke="#fff" stroke-width="1.4" stroke-dasharray="2 2"/>
+                    <polygon points="70,24 82,18 94,24 82,30" fill="#f6c7b8"/>
+                    <polygon points="70,24 82,30 82,40 70,34" fill="#d98474"/>
+                    <polygon points="94,24 82,30 82,40 94,34" fill="#f3b39a"/>
+                  </svg>
+                  <p data-i18n="howSlice">Taşan parça kesilir</p>
+                </li>
+                <li class="how-step">
+                  <svg viewBox="0 0 148 72" aria-hidden="true">
+                    <polygon points="40,44 62,33 84,44 62,55" fill="#f4f1d4"/>
+                    <polygon points="40,44 62,55 62,71 40,60" fill="#7eae62"/>
+                    <polygon points="84,44 62,55 62,71 84,60" fill="#d2f06a"/>
+                    <polygon points="40,22 62,11 84,22 62,33" fill="#f7f4e4"/>
+                    <polygon points="40,22 62,33 62,49 40,38" fill="#8fbf6a"/>
+                    <polygon points="84,22 62,33 62,49 84,38" fill="#e4f7a4"/>
+                    <path d="M104 14l2.2 4.6 5 .5-3.8 3.3 1.1 4.8-4.5-2.4-4.5 2.4 1.1-4.8-3.8-3.3 5-.5z" fill="#f2c14b"/>
+                  </svg>
+                  <p data-i18n="howPerfect">Tam oturursa mükemmel</p>
+                </li>
+              </ol>
+            </div>
+            <div id="restore-result" class="help-panel restore-result" hidden role="dialog" aria-modal="true" aria-labelledby="restore-copy">
+              <p id="restore-copy" data-i18n="restoreNone">Geri yüklenecek satın alma yok</p>
+            </div>
+            <button id="btn-settings-close" class="settings-close" type="button" data-i18n-aria="close" aria-label="Kapat">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </button>
+            </div>
+          </section>
+
+          <section id="screen-daily" class="screen panel-screen" role="dialog" aria-modal="true">
+            <div class="panel-stack">
+            <div class="panel-card scroll">
+            <header class="panel-head">
+              <span></span>
+              <h2 data-i18n="daily">Günlük</h2>
+              <span></span>
+            </header>
+            <div class="daily-body">
+              <div class="daily-hero">
+                <span class="daily-flame" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21a6 6 0 0 0 6-6c0-3.6-2.6-5.6-3.6-8.6-.4 2-1.5 3.3-2.6 3.8.3-2.8-.9-5.4-3.1-7.2.3 3.4-2.7 6-2.7 10 0 4.4 2.7 8 6 8z" fill="currentColor"/></svg></span>
+                <p class="daily-count"><b id="daily-streak">1</b><span id="daily-streak-label">günlük seri</span></p>
+                <div class="daily-goal">
+                  <span id="daily-goal-text"></span>
+                  <i id="daily-goal-bar"></i>
+                </div>
+              </div>
+              <ol id="daily-strip" class="daily-strip"></ol>
+              <div class="daily-foot">
+                <p id="daily-reward" class="daily-reward">Bugün · 20 jeton</p>
+                <p id="daily-next" class="daily-next"></p>
+                <button id="btn-claim" class="play" type="button" data-i18n="claim">Ödülü al</button>
+              </div>
+              <p class="looks-hint" data-i18n="dailyRule">Bir gün kaçırırsan seri 1. güne döner.</p>
+            </div>
+          </div>
+              <button id="btn-daily-back" class="settings-close" type="button" data-i18n-aria="close" aria-label="Kapat">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+          </section>
+
+          <section id="screen-missions" class="screen panel-screen" role="dialog" aria-modal="true">
+            <div class="panel-stack">
+            <div class="panel-card scroll">
+            <header class="panel-head">
+              <span></span>
+              <h2 data-i18n="missions">Görevler</h2>
+              <span></span>
+            </header>
+            <div id="missions-list" class="list"></div>
+          </div>
+              <button id="btn-missions-back" class="settings-close" type="button" data-i18n-aria="close" aria-label="Kapat">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+          </section>
+
+          <section id="screen-ranks" class="screen panel-screen" role="dialog" aria-modal="true">
+            <div class="panel-stack">
+            <div class="panel-card scroll">
+            <header class="panel-head">
+              <span></span>
+              <h2 data-i18n="ranks">Sıralama</h2>
+              <span></span>
+            </header>
+            <div id="ranks-list" class="list"></div>
+          </div>
+              <button id="btn-ranks-back" class="settings-close" type="button" data-i18n-aria="close" aria-label="Kapat">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+          </section>
+        </div>
+        <div id="ad-root"></div>
+        <p id="boot-error" data-i18n="bootError" hidden>Bu tarayıcı 3B görüntüyü açamadı.</p>
+        <p id="toast" role="status"></p>
+      </div>
+    </div>
+  </body>
+</html>
